@@ -122,28 +122,27 @@ h1 {
 }
 .grade-de-capitulos {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 16px 0;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 12px 0;
 }
 .grade-de-capitulos button {
-  aspect-ratio: 1.15;
-  border-radius: 14px;
-  border: 0;
-  background: #2e2e2e;
-  color: #fff;
-  font: 700 20px system-ui, sans-serif;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid var(--linha);
+  background: var(--cartao);
+  color: var(--texto);
+  font-size: 16px;
   cursor: pointer;
 }
 .grade-de-capitulos button:hover {
-  background: #3d3d3d;
+  border-color: var(--destaque);
+  color: var(--destaque);
 }
-/* Faixa com o nome do livro, acima da grade de capítulos */
+/* Nome do livro, acima da grade de capítulos */
 .titulo-do-livro {
-  background: #2a2323;
-  margin: 0 -16px;
-  padding: 16px;
-  font: 400 26px system-ui, sans-serif;
+  margin: 14px 0 4px;
+  font-size: 24px;
 }
 .topo {
   display: flex;
@@ -152,11 +151,12 @@ h1 {
   margin-bottom: 8px;
 }
 .topo button {
-  background: none;
+  background: var(--cartao);
   border: 0;
+  border-radius: 20px;
   color: var(--texto);
-  padding: 8px 0;
-  font: 400 20px system-ui, sans-serif;
+  font: inherit;
+  padding: 8px 14px;
   cursor: pointer;
 }
 .topo {
@@ -198,22 +198,23 @@ body.pagina-do-livro > header p a {
 /* Menu de capítulos do livro: grade igual à do aplicativo */
 body.pagina-do-livro nav.capitulos {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 16px 0 20px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 12px 0;
   border: 0;
   padding: 0;
   background: none;
 }
 body.pagina-do-livro nav.capitulos a {
-  aspect-ratio: 1.15;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  background: #2e2e2e;
-  color: #fff;
-  font: 700 20px system-ui, sans-serif;
+  border-radius: 10px;
+  border: 1px solid var(--linha);
+  background: var(--cartao);
+  color: var(--texto);
+  font-size: 16px;
   text-decoration: none;
 }
 body.pagina-do-livro nav.capitulos a:hover {
@@ -326,70 +327,11 @@ body.pagina-do-livro main p sup {
 .barra-do-capitulo a.escondido {
   visibility: hidden;
 }
-.barra-do-capitulo span {
+.barra-do-capitulo a.nome-do-livro-na-barra {
   font: 700 17px system-ui, sans-serif;
+  padding: 8px 10px;
 }
 
-/* ===== Nomes antigos das classes, para funcionar com qualquer versão ===== */
-.chs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 16px 0;
-}
-.chs button {
-  aspect-ratio: 1.15;
-  border-radius: 14px;
-  border: 0;
-  background: #2e2e2e;
-  color: #fff;
-  font: 700 20px system-ui, sans-serif;
-  cursor: pointer;
-}
-.card {
-  background: var(--cartao);
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 14px;
-}
-.mu {
-  color: var(--texto-apagado);
-  font-size: 13px;
-}
-.verse {
-  font: italic 20px/1.5 Georgia, serif;
-}
-.sec {
-  color: var(--texto-apagado);
-  font: 600 12px system-ui;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 20px 0 6px;
-}
-.book {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--linha);
-  color: var(--texto);
-  padding: 13px 4px;
-  font: 17px system-ui;
-  text-align: left;
-  cursor: pointer;
-}
-.book small {
-  color: var(--texto-apagado);
-}
-.top button {
-  background: none;
-  border: 0;
-  color: var(--texto);
-  padding: 8px 0;
-  font: 400 20px system-ui, sans-serif;
-  cursor: pointer;
-}
 
 /* Botão "Ler no app" do cartão do versículo do dia */
 .botao-ler-no-app {
@@ -403,4 +345,10 @@ body.pagina-do-livro main p sup {
   font: 17px system-ui;
   text-align: left;
   cursor: pointer;
+}
+
+/* Esconde o que não faz parte da tela atual */
+body .oculto,
+body.pagina-do-livro nav.capitulos.oculto {
+  display: none;
 }

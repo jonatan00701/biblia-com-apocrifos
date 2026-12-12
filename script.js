@@ -127,6 +127,9 @@ var estado = {
 };
 var elementoPrincipal = document.getElementById("principal");
 
+// Capítulos que não existem no texto (o Evangelho Valentino pula do 20 para o 28)
+var capitulosInexistentes = { "Evangelho Valentino": [21, 22, 23, 24, 25, 26, 27] };
+
 // Qual lista mostrar em cada aba
 function listaAtual() {
   if (estado.tela == "apocrifos") return apocrifos;
@@ -166,7 +169,7 @@ function desenharTela() {
           "," +
           indiceDoLivro +
           ')"><span>' +
-          (estado.tela == "completo" ? "<small>" + ++numeroDoLivro + "&nbsp;&nbsp;</small>" : "") +
+          "<small>" + ++numeroDoLivro + "&nbsp;&nbsp;</small>" +
           "<b>" +
           livro.nome +
           "</b></span><small>" +
@@ -175,6 +178,7 @@ function desenharTela() {
       });
     });
   } else if (estado.tela == "capitulos") {
+    htmlDaTela =
       '<div class="topo"><button onclick="irParaTela(estado.telaAnterior)">← Livros</button></div><h1 class="titulo-do-livro">' +
       estado.livroEscolhido.nome +
       '</h1><div class="grade-de-capitulos">';
@@ -218,7 +222,7 @@ function abrirCapitulo(capitulo) {
   // Um livro = uma página; o capítulo é só uma âncora (#capitulo-N) dentro dela.
   var nomeDoLivro = estado.livroEscolhido.nome;
   var pasta = estado.pastaDoLivroEscolhido;
-  window.location.href = pasta + "/" + nomeDoArquivo(nomeDoLivro) + ".html#capitulo-" + capitulo;
+  window.location.href = pasta + "/" + nomeDoArquivo(nomeDoLivro) + ".html?aba=" + estado.telaAnterior + "#capitulo-" + capitulo;
 }
 
 // Clique nas abas de baixo
@@ -228,4 +232,9 @@ document.querySelectorAll(".abas button").forEach(function (botaoDaAba) {
   };
 });
 
+// Se o endereço traz uma aba (#biblia, #apocrifos, #completo), abre nela:
+// é assim que o botão do meio da leitura volta para a aba de origem.
+var abaDoEndereco = location.hash.slice(1);
+if (["biblia", "apocrifos", "completo"].indexOf(abaDoEndereco) != -1)
+  estado.tela = abaDoEndereco;
 desenharTela();
