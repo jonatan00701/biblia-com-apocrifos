@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bíblia + Apócrifos</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#101010">
 </head>
 <body>
     <main id="principal"></main>
@@ -15,5 +17,10 @@
         <button data-tela="completo"><span>☰</span>Completo</button>
     </nav>
     <script src="script.js"></script>
+    <script>
+      // Registra o aplicativo instalável, quando o navegador permite
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("service-worker.js");
+    </script>
 </body>
 </html>

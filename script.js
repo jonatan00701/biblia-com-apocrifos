@@ -155,7 +155,7 @@ function desenharTela() {
       versiculo.referencia +
       '</div><p class="versiculo">' +
       versiculo.texto +
-      '</p><button class="botao-ler-no-app" onclick="irParaTela(\'completo\')">Ler no app <b>→</b></button></div><div class="cartao"><b>Apócrifos adicionados</b><p class="texto-apagado">Use as abas: Bíblia (66 livros), Apócrifos (30 livros) ou Completo, com tudo em ordem de leitura: Antigo Testamento, Novo Testamento e Apócrifos.</p></div>';
+      '</p><button class="botao-ler-no-app" onclick="instalarAplicativo()">Ler no app <b>→</b></button></div><div class="cartao"><b>Apócrifos adicionados</b><p class="texto-apagado">Use as abas: Bíblia (66 livros), Apócrifos (30 livros) ou Completo, com tudo em ordem de leitura: Antigo Testamento, Novo Testamento e Apócrifos.</p></div>';
   } else if (estado.tela == "biblia" || estado.tela == "apocrifos" || estado.tela == "completo") {
     var tituloDaTela = { apocrifos: "Apócrifos", completo: "Bíblia completa", biblia: "Bíblia" }[estado.tela];
     htmlDaTela = "<h1>" + tituloDaTela + "</h1>";
@@ -238,3 +238,22 @@ var abaDoEndereco = location.hash.slice(1);
 if (["biblia", "apocrifos", "completo"].indexOf(abaDoEndereco) != -1)
   estado.tela = abaDoEndereco;
 desenharTela();
+
+// O navegador avisa quando o aplicativo pode ser instalado;
+// guardamos esse aviso para o botão "Ler no app" usar.
+var avisoDeInstalacao = null;
+window.addEventListener("beforeinstallprompt", function (evento) {
+  evento.preventDefault();
+  avisoDeInstalacao = evento;
+});
+
+// Botão "Ler no app": começa a instalação do aplicativo.
+// Se já estiver instalado ou o navegador não permitir, abre a leitura.
+function instalarAplicativo() {
+  if (!avisoDeInstalacao) {
+    irParaTela("completo");
+    return;
+  }
+  avisoDeInstalacao.prompt();
+  avisoDeInstalacao = null;
+}
