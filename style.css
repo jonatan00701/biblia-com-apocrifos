@@ -269,15 +269,9 @@ body.pagina-do-livro main ul li a:hover {
 }
 
 /* ===== Leitura do capítulo, no estilo da foto ===== */
-/* Fundo escuro, texto grande e número do capítulo bem grande */
+/* Texto grande e número do capítulo bem grande.
+   As cores seguem o tema do sistema, claro ou escuro. */
 body.pagina-do-livro {
-  --fundo: #101010;
-  --cartao: #1e1e1e;
-  --texto: #f2f2f2;
-  --texto-apagado: #9a9a9a;
-  --linha: #2c2c2c;
-  background: var(--fundo);
-  color: var(--texto);
   padding-bottom: 110px;
 }
 body.pagina-do-livro main {
@@ -300,7 +294,7 @@ body.pagina-do-livro main p sup {
 .numero-do-capitulo {
   float: left;
   font: 700 84px/0.95 Georgia, serif;
-  color: #555;
+  color: var(--texto-apagado);
   margin: 4px 18px 0 0;
 }
 /* Barra de baixo: capítulo anterior, nome e capítulo, próximo */
@@ -313,7 +307,8 @@ body.pagina-do-livro main p sup {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #2a2a2a;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
   border-radius: 40px;
   padding: 8px 14px;
   box-shadow: 0 6px 24px #000a;
