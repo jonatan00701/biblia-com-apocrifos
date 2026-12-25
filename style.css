@@ -36,6 +36,12 @@ body {
 }
 main { flex: 1; overflow-y: auto; padding: 20px 16px 32px; }
 
+/* Versão do aplicativo, discreta no rodapé */
+.versao-app {
+  text-align: center; color: var(--texto-apagado);
+  font: 11px system-ui, sans-serif; padding: 6px 16px;
+}
+
 /* Barra de cima: marca e navegação (no celular, as abas de baixo mandam) */
 .topo-app {
   display: flex; align-items: center; justify-content: space-between;
