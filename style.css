@@ -105,27 +105,24 @@ h1 { font: 700 30px Georgia, serif; margin: 4px 0 14px; }
 .hero .resultado { margin-top: 14px; }
 .hero .texto-apagado { color: #fff; opacity: .85; margin: 12px 4px 0; }
 
-/* Setinha do hero: no celular não aparece e nada muda */
-.hero-setinha { display: none; }
-@media (min-width: 720px) {
-  /* Setinha sempre no centro vertical do texto da saudação, aberto ou fechado:
-     as margens ficam no contêiner, não no h1, para o centro bater com o texto */
-  .hero-titulo { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
-  .hero-titulo h1 { margin: 0; line-height: 1.1; }
-  .hero-setinha {
-    display: inline-flex; align-items: center; justify-content: center; align-self: center;
-    background: #ffffff33; border: 2px solid #ffffffaa; color: #fff; cursor: pointer;
-    font-size: 34px; font-weight: 700; line-height: 1; margin: 0; padding: 0 14px; border-radius: 999px;
-    min-width: 52px; height: 44px; min-height: 44px; box-sizing: border-box;
-  }
-  .hero-setinha:hover { background: #ffffff55; }
-  /* Fechado: só a saudação aparente, sem ofuscar o Versículo do Dia */
-  .hero.recolhido { padding: 16px 24px; }
-  .hero.recolhido .hero-rotulo,
-  .hero.recolhido .hero-corpo { display: none; }
-  .hero.recolhido .hero-titulo { margin: 0; }
-  .hero.recolhido h1 { margin: 0; }
+/* Setinha do hero, no celular e no computador: só a setinha limpa, sem
+   fundo nem borda em volta. Sempre no centro vertical do texto da saudação,
+   aberto ou fechado: as margens ficam no contêiner, não no h1. */
+.hero-titulo { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
+.hero-titulo h1 { margin: 0; line-height: 1.1; }
+.hero-setinha {
+  display: inline-flex; align-items: center; justify-content: center; align-self: center;
+  background: none; border: 0; color: #fff; cursor: pointer;
+  font-size: 34px; font-weight: 700; line-height: 1; margin: 0; padding: 0 6px;
+  min-width: 44px; height: 44px; min-height: 44px; box-sizing: border-box;
 }
+.hero-setinha:hover, .hero-setinha:focus-visible { opacity: .75; }
+/* Fechado: só a saudação aparente, sem ofuscar o Versículo do Dia */
+.hero.recolhido { padding: 16px 24px; }
+.hero.recolhido .hero-rotulo,
+.hero.recolhido .hero-corpo { display: none; }
+.hero.recolhido .hero-titulo { margin: 0; }
+.hero.recolhido h1 { margin: 0; }
 
 .cartao {
   background: var(--cartao); border: 1px solid var(--linha);
