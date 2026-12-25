@@ -111,10 +111,11 @@ h1 { font: 700 30px Georgia, serif; margin: 4px 0 14px; }
   .hero-titulo { display: flex; align-items: center; gap: 8px; }
   .hero-setinha {
     display: inline-flex; align-items: center; justify-content: center;
-    background: none; border: 0; color: #fff; cursor: pointer;
-    font-size: 30px; line-height: 1; padding: 4px 8px; border-radius: 8px;
+    background: #ffffff33; border: 2px solid #ffffffaa; color: #fff; cursor: pointer;
+    font-size: 34px; font-weight: 700; line-height: 1; padding: 2px 14px 6px; border-radius: 999px;
+    min-width: 52px; min-height: 44px;
   }
-  .hero-setinha:hover { background: #ffffff26; }
+  .hero-setinha:hover { background: #ffffff55; }
   /* Fechado: só a saudação aparente, sem ofuscar o Versículo do Dia */
   .hero.recolhido { padding: 16px 24px; }
   .hero.recolhido .hero-rotulo,
