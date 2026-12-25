@@ -1,6 +1,6 @@
 // Guarda os arquivos do site no aparelho, para o aplicativo
 // abrir e ler mesmo sem internet.
-var nomeDoCache = "biblia-com-apocrifos-202612251238";
+var nomeDoCache = "biblia-com-apocrifos-202612251240";
 var arquivosEssenciais = [
   "index.html",
   "style.css",
