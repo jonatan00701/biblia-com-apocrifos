@@ -205,7 +205,7 @@ function cartaoDoVersiculo(versiculo, rotulo) {
   );
 }
 
-// Setinha do hero (só aparece no computador): recolhe/expande como bloco do VS Code
+// Setinha do hero (celular e computador): recolhe/expande como bloco do VS Code
 function alternarHero(botao) {
   var hero = document.getElementById("hero-saudacao");
   if (!hero) return;
