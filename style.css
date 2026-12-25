@@ -98,6 +98,23 @@ h1 { font: 700 30px Georgia, serif; margin: 4px 0 14px; }
 .hero .resultado { margin-top: 14px; }
 .hero .texto-apagado { color: #fff; opacity: .85; margin: 12px 4px 0; }
 
+/* Setinha do hero: no celular não aparece e nada muda */
+.hero-setinha { display: none; }
+@media (min-width: 720px) {
+  .hero-titulo { display: flex; align-items: center; gap: 8px; }
+  .hero-setinha {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: none; border: 0; color: #fff; cursor: pointer;
+    font-size: 30px; line-height: 1; padding: 4px 8px; border-radius: 8px;
+  }
+  .hero-setinha:hover { background: #ffffff26; }
+  /* Fechado: só a saudação aparente, sem ofuscar o Versículo do Dia */
+  .hero.recolhido { padding: 16px 24px; }
+  .hero.recolhido .hero-rotulo,
+  .hero.recolhido .hero-corpo { display: none; }
+  .hero.recolhido h1 { margin: 0; }
+}
+
 .cartao {
   background: var(--cartao); border: 1px solid var(--linha);
   border-radius: 20px; padding: 20px; margin-bottom: 14px;
