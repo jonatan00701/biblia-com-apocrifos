@@ -138,6 +138,9 @@ h1 { font: 700 30px Georgia, serif; margin: 4px 0 14px; }
   border-radius: 20px; padding: 20px; margin-bottom: 14px;
 }
 .cartao-versiculo { padding: 26px 24px; }
+.versiculo-cabecalho {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
 .versiculo { font: italic 22px/1.55 Georgia, serif; margin: 10px 0 0; }
 .texto-apagado { color: var(--texto-apagado); font-size: 13px; }
 
@@ -368,19 +371,20 @@ body.pagina-do-livro main p sup {
 }
 
 
-/* Botão "Ler no app" do cartão do versículo do dia */
+/* Botão "Ler no app": na linha da referência do versículo do dia, à direita */
 .botao-ler-no-app {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
+  flex: none;
+  margin-left: auto;
   background: none;
-  border: 0;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
   color: var(--texto);
-  padding: 13px 4px;
-  font: 17px system-ui;
-  text-align: left;
+  padding: 6px 12px;
+  font: 600 13px system-ui;
+  white-space: nowrap;
   cursor: pointer;
 }
+.botao-ler-no-app:hover { border-color: var(--destaque); color: var(--destaque); }
 
 /* Esconde o que não faz parte da tela atual */
 body .oculto,
