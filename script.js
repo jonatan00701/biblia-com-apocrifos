@@ -424,9 +424,18 @@ document.querySelectorAll("[data-tela]").forEach(function (botaoDaAba) {
 
 // Se o endereço traz uma aba (#biblia, #apocrifos, #completo), abre nela:
 // é assim que o botão do meio da leitura volta para a aba de origem.
-var abaDoEndereco = location.hash.slice(1);
-if (["biblia", "apocrifos", "completo"].indexOf(abaDoEndereco) != -1)
-  estado.tela = abaDoEndereco;
+// Mas ao recarregar a página, tudo volta para a tela de início.
+var navegacao = performance.getEntriesByType("navigation")[0];
+var recarregou = navegacao && navegacao.type == "reload";
+if (recarregou) {
+  estado.tela = "inicio";
+  if (location.hash)
+    history.replaceState(null, "", location.pathname + location.search);
+} else {
+  var abaDoEndereco = location.hash.slice(1);
+  if (["biblia", "apocrifos", "completo"].indexOf(abaDoEndereco) != -1)
+    estado.tela = abaDoEndereco;
+}
 desenharTela();
 
 // O navegador avisa quando o aplicativo pode ser instalado;
