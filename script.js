@@ -210,7 +210,7 @@ function alternarHero(botao) {
   var hero = document.getElementById("hero-saudacao");
   if (!hero) return;
   var recolhido = hero.classList.toggle("recolhido");
-  botao.textContent = recolhido ? "›" : "⌄";
+  // A setinha é um SVG que gira pelo CSS conforme o hero abre/fecha
   botao.setAttribute("aria-expanded", recolhido ? "false" : "true");
 }
 
@@ -235,7 +235,8 @@ function desenharTela() {
     htmlDaTela =
       '<section class="hero recolhido" id="hero-saudacao"><p class="hero-rotulo">96 livros · 1.900 capítulos</p>' +
       '<div class="hero-titulo"><h1>' + saudacao + "</h1>" +
-      '<button class="hero-setinha" type="button" onclick="alternarHero(this)" aria-expanded="false" aria-label="Expandir ou recolher">›</button></div>' +
+      '<button class="hero-setinha" type="button" onclick="alternarHero(this)" aria-expanded="false" aria-label="Expandir ou recolher">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button></div>' +
       '<div class="hero-corpo"><p class="hero-texto">Leia a Bíblia com os livros apócrifos, capítulo a capítulo, no celular ou no computador.</p>' +
       '<label class="busca"><span aria-hidden="true">⌕</span><input id="campo-busca" type="search" placeholder="Buscar um livro…" value="' +
       estado.busca.replace(/"/g, "&quot;") +
