@@ -197,10 +197,14 @@ function versiculosDoTema(tema) {
   });
 }
 
-function cartaoDoVersiculo(versiculo, rotulo) {
+function cartaoDoVersiculo(versiculo, rotulo, comBotaoDoApp) {
+  var botaoDoApp = comBotaoDoApp
+    ? '<button class="botao-ler-no-app" onclick="instalarAplicativo()">Ler no app <b>→</b></button>'
+    : "";
   return (
-    '<article class="cartao cartao-versiculo"><div class="texto-apagado">' +
-    rotulo + " · " + versiculo.referencia +
+    '<article class="cartao cartao-versiculo"><div class="versiculo-cabecalho">' +
+    '<div class="texto-apagado">' + rotulo + " · " + versiculo.referencia + "</div>" +
+    botaoDoApp +
     '</div><p class="versiculo">' + versiculo.texto + "</p></article>"
   );
 }
@@ -255,9 +259,7 @@ function desenharTela() {
         '<button class="botao-destaque" onclick="comecarLeitura()">Ler →</button></section>';
     }
 
-    htmlDaTela += cartaoDoVersiculo(versiculo, "Versículo do Dia");
-    htmlDaTela +=
-      '<button class="botao-ler-no-app" onclick="instalarAplicativo()">Ler no app <b>→</b></button>';
+    htmlDaTela += cartaoDoVersiculo(versiculo, "Versículo do Dia", true);
 
     // Busca por temas
     htmlDaTela += '<h2 class="titulo-secao">Versículos sobre…</h2><div class="temas">';
