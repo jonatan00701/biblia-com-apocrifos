@@ -117,13 +117,15 @@ function versiculoDeHoje() {
 }
 
 // ===== Estado da tela =====
-// tela: "inicio", "biblia", "apocrifos", "completo"
+// tela: "inicio", "biblia", "apocrifos", "completo", "tema"
 //       ou "capitulos" (capítulos do livro escolhido)
 var estado = {
   tela: "inicio",
   livroEscolhido: null,
   pastaDoLivroEscolhido: null,
   telaAnterior: "inicio",
+  temaEscolhido: null,
+  busca: "",
 };
 var elementoPrincipal = document.getElementById("principal");
 
@@ -137,51 +139,155 @@ function listaAtual() {
   return biblia;
 }
 
+// Tira acentos e deixa minúsculo, para a busca achar "genesis" e "Gênesis"
+function normalizar(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// ===== Continuar lendo =====
+// Guarda o último capítulo aberto neste aparelho (só aqui, sem conta).
+function guardarUltimaLeitura(livro, pasta, capitulo, aba) {
+  try {
+    localStorage.setItem(
+      "biblia-ultima-leitura",
+      JSON.stringify({ livro: livro, pasta: pasta, capitulo: capitulo, aba: aba })
+    );
+  } catch (erro) {}
+}
+function ultimaLeitura() {
+  try {
+    return JSON.parse(localStorage.getItem("biblia-ultima-leitura"));
+  } catch (erro) {
+    return null;
+  }
+}
+function continuarLendo() {
+  var ultima = ultimaLeitura();
+  if (!ultima) return;
+  window.location.href =
+    ultima.pasta + "/" + nomeDoArquivo(ultima.livro) +
+    ".html?aba=" + (ultima.aba || "completo") + "#capitulo-" + ultima.capitulo;
+}
+
+// ===== Temas =====
+// Cada tema procura palavras nos versículos já cadastrados acima;
+// nenhum texto é criado ou alterado aqui, só encontrado.
+var temas = [
+  { nome: "Amor", palavras: ["amor", "ama", "amou"] },
+  { nome: "Fé", palavras: ["fé", "crê", "creia"] },
+  { nome: "Esperança", palavras: ["esperança", "esperam", "futuro"] },
+  { nome: "Força", palavras: ["força", "fortaleza", "corajoso", "coragem"] },
+  { nome: "Sabedoria", palavras: ["sabedoria", "justiça", "prudência"] },
+  { nome: "Paz", palavras: ["paz", "tranqüilos", "descanso", "cansados"] },
+];
+function abrirTema(indiceDoTema) {
+  estado.temaEscolhido = temas[indiceDoTema];
+  estado.tela = "tema";
+  desenharTela();
+}
+function versiculosDoTema(tema) {
+  return versiculosDoDia.filter(function (versiculo) {
+    var texto = normalizar(versiculo.texto);
+    return tema.palavras.some(function (palavra) {
+      return texto.indexOf(normalizar(palavra)) != -1;
+    });
+  });
+}
+
+function cartaoDoVersiculo(versiculo, rotulo) {
+  return (
+    '<article class="cartao cartao-versiculo"><div class="texto-apagado">' +
+    rotulo + " · " + versiculo.referencia +
+    '</div><p class="versiculo">' + versiculo.texto + "</p></article>"
+  );
+}
+
 function desenharTela() {
   var htmlDaTela = "";
 
-  // Marca a aba atual na barra de baixo
-  document.querySelectorAll(".abas button").forEach(function (botaoDaAba) {
-    var telaDaAba = estado.tela == "capitulos" ? estado.telaAnterior : estado.tela;
-    botaoDaAba.className = botaoDaAba.dataset.tela == telaDaAba ? "ativa" : "";
+  // Marca a aba atual nas barras de cima e de baixo
+  document.querySelectorAll("[data-tela]").forEach(function (botaoDaAba) {
+    var telaDaAba =
+      estado.tela == "capitulos" || estado.tela == "tema"
+        ? estado.telaAnterior
+        : estado.tela;
+    botaoDaAba.classList.toggle("ativa", botaoDaAba.dataset.tela == telaDaAba);
   });
 
   if (estado.tela == "inicio") {
     var versiculo = versiculoDeHoje();
     var hora = new Date().getHours();
     var saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
+    var ultima = ultimaLeitura();
+
     htmlDaTela =
-      "<h1>" + saudacao + '</h1><div class="cartao"><div class="texto-apagado">Versículo do Dia · ' +
-      versiculo.referencia +
-      '</div><p class="versiculo">' +
-      versiculo.texto +
-      '</p><button class="botao-ler-no-app" onclick="instalarAplicativo()">Ler no app <b>→</b></button></div><div class="cartao"><b>Apócrifos adicionados</b><p class="texto-apagado">Use as abas: Bíblia (66 livros), Apócrifos (30 livros) ou Completo, com tudo em ordem de leitura: Antigo Testamento, Novo Testamento e Apócrifos.</p></div>';
+      '<section class="hero"><p class="hero-rotulo">96 livros · 1.900 capítulos</p><h1>' +
+      saudacao +
+      '</h1><p class="hero-texto">Leia a Bíblia com os livros apócrifos, capítulo a capítulo, no celular ou no computador.</p>' +
+      '<label class="busca"><span aria-hidden="true">⌕</span><input id="campo-busca" type="search" placeholder="Buscar um livro…" value="' +
+      estado.busca.replace(/"/g, "&quot;") +
+      '" oninput="buscarLivro(this.value)"></label>' +
+      '<div id="resultado-busca">' + resultadoDaBusca() + "</div></section>";
+
+    // Continuar lendo (ou começar, para quem chega agora)
+    if (ultima) {
+      htmlDaTela +=
+        '<section class="cartao continuar"><div><div class="texto-apagado">Continuar lendo</div><b>' +
+        ultima.livro + " " + ultima.capitulo +
+        '</b></div><button class="botao-destaque" onclick="continuarLendo()">Continuar →</button></section>';
+    } else {
+      htmlDaTela +=
+        '<section class="cartao continuar"><div><div class="texto-apagado">Comece por aqui</div><b>Gênesis 1</b></div>' +
+        '<button class="botao-destaque" onclick="comecarLeitura()">Ler →</button></section>';
+    }
+
+    htmlDaTela += cartaoDoVersiculo(versiculo, "Versículo do Dia");
+    htmlDaTela +=
+      '<button class="botao-ler-no-app" onclick="instalarAplicativo()">Ler no app <b>→</b></button>';
+
+    // Busca por temas
+    htmlDaTela += '<h2 class="titulo-secao">Versículos sobre…</h2><div class="temas">';
+    temas.forEach(function (tema, indice) {
+      htmlDaTela +=
+        '<button class="tema" onclick="abrirTema(' + indice + ')">' + tema.nome + "</button>";
+    });
+    htmlDaTela += "</div>";
+
+    // Atalhos das coleções
+    htmlDaTela +=
+      '<h2 class="titulo-secao">Coleções</h2><div class="colecoes">' +
+      '<button class="colecao" onclick="irParaTela(\'biblia\')"><b>Bíblia</b><small>66 livros · Antigo e Novo Testamento</small></button>' +
+      '<button class="colecao" onclick="irParaTela(\'apocrifos\')"><b>Apócrifos</b><small>30 livros adicionados</small></button>' +
+      '<button class="colecao" onclick="irParaTela(\'completo\')"><b>Completo</b><small>Tudo em ordem de leitura</small></button>' +
+      "</div>" +
+      '<div class="cartao"><b>Apócrifos adicionados</b><p class="texto-apagado">Use as abas: Bíblia (66 livros), Apócrifos (30 livros) ou Completo, com tudo em ordem de leitura: Antigo Testamento, Novo Testamento e Apócrifos.</p></div>';
+  } else if (estado.tela == "tema") {
+    var achados = versiculosDoTema(estado.temaEscolhido);
+    htmlDaTela =
+      '<div class="topo"><button onclick="irParaTela(\'inicio\')">← Início</button></div>' +
+      "<h1>Versículos sobre " + estado.temaEscolhido.nome.toLowerCase() + "</h1>";
+    if (!achados.length)
+      htmlDaTela += '<p class="texto-apagado">Nenhum versículo deste tema por enquanto.</p>';
+    achados.forEach(function (versiculo) {
+      htmlDaTela += cartaoDoVersiculo(versiculo, "Versículo");
+    });
   } else if (estado.tela == "biblia" || estado.tela == "apocrifos" || estado.tela == "completo") {
     var tituloDaTela = { apocrifos: "Apócrifos", completo: "Bíblia completa", biblia: "Bíblia" }[estado.tela];
-    htmlDaTela = "<h1>" + tituloDaTela + "</h1>";
-    var numeroDoLivro = 0;
-    listaAtual().forEach(function (grupo, indiceDoGrupo) {
-      htmlDaTela += '<div class="titulo-do-grupo">' + grupo.nomeDoGrupo + "</div>";
-      grupo.livros.forEach(function (livro, indiceDoLivro) {
-        htmlDaTela +=
-          '<button class="livro" onclick="escolherLivro(' +
-          indiceDoGrupo +
-          "," +
-          indiceDoLivro +
-          ')"><span>' +
-          "<small>" + ++numeroDoLivro + "&nbsp;&nbsp;</small>" +
-          "<b>" +
-          livro.nome +
-          "</b></span><small>" +
-          livro.capitulos +
-          " cap.</small></button>";
-      });
-    });
+    htmlDaTela =
+      "<h1>" + tituloDaTela + "</h1>" +
+      '<label class="busca"><span aria-hidden="true">⌕</span><input id="campo-busca" type="search" placeholder="Buscar nesta lista…" value="' +
+      estado.busca.replace(/"/g, "&quot;") +
+      '" oninput="buscarLivro(this.value)"></label>' +
+      '<div id="lista-de-livros">' + listaDeLivros() + "</div>";
   } else if (estado.tela == "capitulos") {
     htmlDaTela =
       '<div class="topo"><button onclick="irParaTela(estado.telaAnterior)">← Livros</button></div><h1 class="titulo-do-livro">' +
       estado.livroEscolhido.nome +
-      '</h1><div class="grade-de-capitulos">';
+      '</h1><p class="texto-apagado">' + estado.livroEscolhido.capitulos +
+      ' capítulos</p><div class="grade-de-capitulos">';
     for (var capitulo = 1; capitulo <= estado.livroEscolhido.capitulos; capitulo++) {
       // O Evangelho Valentino pula do capítulo 20 para o 28 no texto,
       // então os botões 21 a 27 não aparecem.
@@ -194,10 +300,68 @@ function desenharTela() {
 
   elementoPrincipal.innerHTML = htmlDaTela;
   elementoPrincipal.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+// Lista de livros da aba atual, já filtrada pela busca
+function listaDeLivros() {
+  var html = "";
+  var numeroDoLivro = 0;
+  var busca = normalizar(estado.busca.trim());
+  listaAtual().forEach(function (grupo, indiceDoGrupo) {
+    var livrosDoGrupo = "";
+    grupo.livros.forEach(function (livro, indiceDoLivro) {
+      numeroDoLivro++;
+      if (busca && normalizar(livro.nome).indexOf(busca) == -1) return;
+      livrosDoGrupo +=
+        '<button class="livro" onclick="escolherLivro(' +
+        indiceDoGrupo + "," + indiceDoLivro +
+        ')"><span><small>' + numeroDoLivro + "&nbsp;&nbsp;</small><b>" +
+        livro.nome + "</b></span><small>" + livro.capitulos + " cap.</small></button>";
+    });
+    if (livrosDoGrupo)
+      html +=
+        '<div class="titulo-do-grupo">' + grupo.nomeDoGrupo + '</div><div class="grade-de-livros">' +
+        livrosDoGrupo + "</div>";
+  });
+  return html || '<p class="texto-apagado">Nenhum livro com esse nome nesta lista.</p>';
+}
+
+// Resultado da busca do Início: procura em todas as coleções
+function resultadoDaBusca() {
+  var busca = normalizar(estado.busca.trim());
+  if (!busca) return "";
+  var html = '<div class="grade-de-livros resultado">';
+  var achou = false;
+  completo.forEach(function (grupo, indiceDoGrupo) {
+    grupo.livros.forEach(function (livro, indiceDoLivro) {
+      if (normalizar(livro.nome).indexOf(busca) == -1) return;
+      achou = true;
+      html +=
+        '<button class="livro" onclick="escolherDaBusca(' +
+        indiceDoGrupo + "," + indiceDoLivro +
+        ')"><span><b>' + livro.nome + "</b> <small>" + grupo.nomeDoGrupo +
+        "</small></span><small>" + livro.capitulos + " cap.</small></button>";
+    });
+  });
+  html += "</div>";
+  return achou ? html : '<p class="texto-apagado">Nenhum livro com esse nome.</p>';
+}
+
+function buscarLivro(texto) {
+  estado.busca = texto;
+  // Atualiza só o resultado, sem redesenhar a tela e perder o foco do campo
+  var alvo =
+    document.getElementById("resultado-busca") ||
+    document.getElementById("lista-de-livros");
+  if (alvo)
+    alvo.innerHTML =
+      estado.tela == "inicio" ? resultadoDaBusca() : listaDeLivros();
 }
 
 function irParaTela(tela) {
   estado.tela = tela;
+  estado.busca = "";
   desenharTela();
 }
 
@@ -208,6 +372,21 @@ function escolherLivro(indiceDoGrupo, indiceDoLivro) {
   estado.telaAnterior = estado.tela;
   estado.tela = "capitulos";
   desenharTela();
+}
+
+// Livro achado pela busca do Início vem da lista Completo
+function escolherDaBusca(indiceDoGrupo, indiceDoLivro) {
+  var grupo = completo[indiceDoGrupo];
+  estado.livroEscolhido = grupo.livros[indiceDoLivro];
+  estado.pastaDoLivroEscolhido = grupo.pasta;
+  estado.telaAnterior = "completo";
+  estado.tela = "capitulos";
+  desenharTela();
+}
+
+function comecarLeitura() {
+  guardarUltimaLeitura("Gênesis", "antigo-testamento", 1, "completo");
+  window.location.href = "antigo-testamento/genesis.html?aba=completo#capitulo-1";
 }
 
 // Nome do livro -> nome do arquivo (ex.: "1Samuel" -> "1-samuel.html")
@@ -222,11 +401,12 @@ function abrirCapitulo(capitulo) {
   // Um livro = uma página; o capítulo é só uma âncora (#capitulo-N) dentro dela.
   var nomeDoLivro = estado.livroEscolhido.nome;
   var pasta = estado.pastaDoLivroEscolhido;
+  guardarUltimaLeitura(nomeDoLivro, pasta, capitulo, estado.telaAnterior);
   window.location.href = pasta + "/" + nomeDoArquivo(nomeDoLivro) + ".html?aba=" + estado.telaAnterior + "#capitulo-" + capitulo;
 }
 
-// Clique nas abas de baixo
-document.querySelectorAll(".abas button").forEach(function (botaoDaAba) {
+// Clique nas abas de cima e de baixo
+document.querySelectorAll("[data-tela]").forEach(function (botaoDaAba) {
   botaoDaAba.onclick = function () {
     irParaTela(botaoDaAba.dataset.tela);
   };

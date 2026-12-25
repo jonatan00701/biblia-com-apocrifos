@@ -4,13 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bíblia + Apócrifos</title>
+    <meta name="description" content="Leia a Bíblia com os livros apócrifos: 96 livros e 1.900 capítulos, também como aplicativo no celular.">
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#101010">
 </head>
 <body>
+    <header class="topo-app">
+        <button class="marca" data-tela="inicio" aria-label="Início">
+            <span class="marca-icone" aria-hidden="true">✦</span>
+            <span>Bíblia <b>+ Apócrifos</b></span>
+        </button>
+        <nav class="menu-topo" aria-label="Navegação principal">
+            <button data-tela="inicio">Início</button>
+            <button data-tela="biblia">Bíblia</button>
+            <button data-tela="apocrifos">Apócrifos</button>
+            <button data-tela="completo">Completo</button>
+        </nav>
+    </header>
     <main id="principal"></main>
-    <nav class="abas">
+    <nav class="abas" aria-label="Navegação">
         <button data-tela="inicio"><span>⌂</span>Início</button>
         <button data-tela="biblia"><span>▭</span>Bíblia</button>
         <button data-tela="apocrifos"><span>✦</span>Apócrifos</button>
