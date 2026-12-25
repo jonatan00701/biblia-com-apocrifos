@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bíblia + Apócrifos</title>
     <meta name="description" content="Leia a Bíblia com os livros apócrifos: 96 livros e 1.900 capítulos, também como aplicativo no celular.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=202612251238">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#101010">
 </head>
@@ -32,11 +32,11 @@
         <button data-tela="apocrifos"><span>✦</span>Apócrifos</button>
         <button data-tela="completo"><span>☰</span>Completo</button>
     </nav>
-    <script src="script.js"></script>
+    <script src="script.js?v=202612251238"></script>
     <script>
       // Registra o aplicativo instalável, quando o navegador permite
       if ("serviceWorker" in navigator)
-        navigator.serviceWorker.register("service-worker.js");
+        navigator.serviceWorker.register("service-worker.js?v=202612251238").then(function (r) { r.update(); });
     </script>
 </body>
 </html>
