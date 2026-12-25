@@ -106,16 +106,25 @@ h1 { font: 700 30px Georgia, serif; margin: 4px 0 14px; }
 .hero .texto-apagado { color: #fff; opacity: .85; margin: 12px 4px 0; }
 
 /* Setinha do hero, no celular e no computador: só a setinha limpa, sem
-   fundo nem borda em volta. Sempre no centro vertical do texto da saudação,
-   aberto ou fechado: as margens ficam no contêiner, não no h1. */
+   fundo nem borda em volta. É um SVG, não o glifo ⌄/› da fonte: a tinta
+   desses glifos fica na parte baixa da caixa e a setinha parecia alinhada
+   com a base do texto. No SVG (viewBox 24x24, traço de y=6 a y=18) o
+   centro da tinta é o centro da caixa, então o flex centraliza de verdade
+   com o centro vertical da saudação, aberto ou fechado. As margens ficam
+   no contêiner, não no h1. Fechado aponta para a direita; aberto, gira. */
 .hero-titulo { display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; }
 .hero-titulo h1 { margin: 0; line-height: 1.1; }
 .hero-setinha {
   display: inline-flex; align-items: center; justify-content: center; align-self: center;
   background: none; border: 0; color: #fff; cursor: pointer;
-  font-size: 34px; font-weight: 700; line-height: 1; margin: 0; padding: 0 6px;
+  margin: 0; padding: 0 6px;
   min-width: 44px; height: 44px; min-height: 44px; box-sizing: border-box;
 }
+.hero-setinha svg {
+  display: block; width: 26px; height: 26px; flex: none;
+  transition: transform .18s ease;
+}
+.hero:not(.recolhido) .hero-setinha svg { transform: rotate(90deg); }
 .hero-setinha:hover, .hero-setinha:focus-visible { opacity: .75; }
 /* Fechado: só a saudação aparente, sem ofuscar o Versículo do Dia */
 .hero.recolhido { padding: 16px 24px; }
