@@ -1,6 +1,6 @@
 // Guarda os arquivos do site no aparelho, para o aplicativo
 // abrir e ler mesmo sem internet.
-var nomeDoCache = "biblia-com-apocrifos-v1";
+var nomeDoCache = "biblia-com-apocrifos-202612251238";
 var arquivosEssenciais = [
   "index.html",
   "style.css",
@@ -12,6 +12,7 @@ var arquivosEssenciais = [
 ];
 
 self.addEventListener("install", function (evento) {
+  self.skipWaiting();
   evento.waitUntil(
     caches.open(nomeDoCache).then(function (cache) {
       return cache.addAll(arquivosEssenciais);
@@ -21,7 +22,7 @@ self.addEventListener("install", function (evento) {
 
 self.addEventListener("activate", function (evento) {
   evento.waitUntil(
-    caches.keys().then(function (nomes) {
+    self.clients.claim().then(function () { return caches.keys(); }).then(function (nomes) {
       return Promise.all(
         nomes.map(function (nome) {
           if (nome != nomeDoCache) return caches.delete(nome);
@@ -35,7 +36,7 @@ self.addEventListener("activate", function (evento) {
 // É assim que cada livro lido fica disponível offline.
 self.addEventListener("fetch", function (evento) {
   evento.respondWith(
-    fetch(evento.request)
+    fetch(evento.request, { cache: "no-cache" })
       .then(function (resposta) {
         var copia = resposta.clone();
         caches.open(nomeDoCache).then(function (cache) {
